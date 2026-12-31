@@ -1,6 +1,6 @@
 # Signal Jammer
 
-<img src="signal_jammer_icon.png" width="96" alt="Signal Jammer icon">
+![Signal Jammer](images/1-cover.png)
 
 **Author:** Detrix/Hxze420 · **Version:** 1.3.0 · **Game:** GTA VI 1.0.2.1, story mode · **Needs:** VODKA with VISE 0.6.0+
 
