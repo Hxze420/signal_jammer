@@ -4,12 +4,17 @@ $modName = 'signal-jammer-phone-row'
 $exe     = Join-Path $PSScriptRoot 'vicerpf.exe'
 $names   = Join-Path $PSScriptRoot 'names.txt'
 $modDir  = Join-Path (Split-Path $PSScriptRoot) 'phone-row'
+# The phone file alone, for layers without the mod loader: vise-vfs finds the stock asset by the joaat of the file name.
+# This name has the same joaat (0xBD432D0F) as phone/app_settings/screens/app_settings_main, so don't rename it.
+$rowEntry = 'data/ui/ui_content.rpf/phone/app_settings/screens/app_settings_main.zmt'
+$rowFile  = 'mods\stream\signal_jammer\signal_jammer_phone_1rmeih7.zmt'
 $script  = Join-Path (Split-Path $PSScriptRoot) 'scripts\signal_jammer.luau'
 $old     = @{ Version = '0.2.0';  File = Join-Path $PSScriptRoot 'vicerpf_mods.dll';     Hash = '6E7FDF778CFDF6BFDA37163CB4CFE75550572338E2643A6BA6164BF11C8A008F' }
 # larp-more-better opens the archives itself, which older loaders don't follow.
 $new     = @{ Version = '0.2.10'; File = Join-Path $PSScriptRoot 'lmb\vicerpf_mods.dll'; Hash = 'DABC568192277FB67C71FE68D9835CE3D312624F3EEFF28B7544F095DA2C2B97' }
 
 # Exe: the mods folder is beside it. Home: the mods folder is in that variable's folder, else in %LOCALAPPDATA%\<Data>.
+# Vfs: the phone entry goes through VISE's own vise-vfs.asi, without the mod loader.
 $layers = @(
     @{ Id = 'vodka';            Name = 'VODKA';            Exe = 'vodka.exe';           Process = 'vodka*';           Loader = $old }
     @{ Id = 'vodka-continued';  Name = 'Vodka Continued';  Exe = 'vodka-continued.exe'; Process = 'vodka-continued*'; Loader = $old }
@@ -17,6 +22,7 @@ $layers = @(
     @{ Id = 'larp-more-better'; Name = 'larp-more-better'; Exe = 'larp-launcher.exe';   Process = 'larp*';            Loader = $new }
     @{ Id = 'victory';          Name = 'VIctory';          Data = 'victory'; Home = 'VICTORY_HOME'; Process = 'victory*'; Loader = $old }
     @{ Id = 'darner';           Name = 'darner';           Data = 'darner';  Home = 'DARNER_HOME';  Process = 'darner*';  Loader = $old }
+    @{ Id = 'suspect';          Name = 'Suspect Classic';  Exe = 'suspect-classic.exe'; Process = 'suspect*';        Vfs = $true }
 )
 
 function Get-Folder([string]$value, [string]$text, [string[]]$needs, [string]$sub) {
@@ -49,6 +55,30 @@ function Get-Vise([string]$value, [string]$near, [string]$name) {
     Get-Folder $value 'Folder with vise_core.dll / Ordner mit vise_core.dll' @('vise_core.dll') 'bin'
 }
 
+# Builds the phone entry in a temporary folder and puts only the changed file beside VISE.
+function Install-VfsRow([string]$game, [string]$vise) {
+    if (-not (Test-Path -LiteralPath "$vise\plugins\vise-vfs.asi" -PathType Leaf)) {
+        throw 'The phone entry needs plugins\vise-vfs.asi from VISE 1.2.2 or newer. F6 works. / Der Handy-Eintrag braucht plugins\vise-vfs.asi aus VISE ab 1.2.2. F6 geht.'
+    }
+    $work = Join-Path ([IO.Path]::GetTempPath()) ('signal-jammer-' + [guid]::NewGuid().ToString('N'))
+    if ((New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($work))).AvailableFreeSpace -lt 2GB) {
+        throw 'At least 2 GB of free space needed for the temporary files. / Mindestens 2 GB freier Speicher fuer die temporaeren Dateien noetig.'
+    }
+    New-Item -ItemType Directory -Path $work | Out-Null
+    try {
+        Write-Host "`nBuilding from your own game files... / Wird aus deinen eigenen Spieldateien gebaut...`n"
+        & $exe mod pack $game $modDir -o "$work\rpf" --names $names | Out-Host
+        if ($LASTEXITCODE) { throw 'Building the phone entry failed, F6 works. It only fits game build 1.0.2.1. / Der Handy-Eintrag liess sich nicht bauen, F6 geht. Er passt nur zu Spielversion 1.0.2.1.' }
+        & $exe extract "$work\rpf\data.rpf" -r -p '*app_settings_main*' -o "$work\out" --exe "$game\game_scarlett_master.exe" --names $names | Out-Host
+        $built = @(Get-ChildItem -LiteralPath "$work\out" -Recurse -File -Filter (Split-Path $rowEntry -Leaf) -ErrorAction SilentlyContinue)
+        if ($LASTEXITCODE -or $built.Count -ne 1) { throw 'The phone file was not found in the built archive, F6 works. / Die Handy-Datei fehlt im gebauten Archiv, F6 geht.' }
+        New-Item -ItemType Directory -Force -Path (Split-Path "$vise\$rowFile") | Out-Null
+        Copy-Item -LiteralPath $built[0].FullName -Destination "$vise\$rowFile" -Force
+    } finally {
+        Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
 function Get-Layer([string]$value) {
     if ($value) {
         $hit = $layers | Where-Object { $_.Id -eq $value }
@@ -67,10 +97,11 @@ try {
     Write-Host "Signal Jammer 1.3.0`n"
     $l    = Get-Layer $Layer
     if (-not $Uninstall -and -not $Row) {
-        $a = Read-Host "`nAdd the entry in the phone too? About 500 MB. Without it, F6 works. / Auch den Eintrag im Handy einbauen? Etwa 500 MB. Ohne ihn geht F6. (Y/n)"
+        $size = if ($l.Vfs) { '' } else { ' (500 MB)' }
+        $a = Read-Host "`nAdd the entry in the phone too$size? Without it, F6 works. / Auch den Eintrag im Handy einbauen$size? Ohne ihn geht F6. (Y/n)"
         $Row = if ("$a".Trim() -match '^(n|no|nein)$') { 'no' } else { 'yes' }
     }
-    if ($Uninstall -or $Row -eq 'yes') {
+    if ($Row -eq 'yes' -or ($Uninstall -and -not $l.Vfs)) {
     $Game = Get-Folder $Game 'Game folder (with data.rpf) / Spielordner (mit data.rpf)' @('data.rpf', 'game_scarlett_master.exe') 'game'
     }
     if ($l.Exe) {
@@ -90,13 +121,22 @@ try {
     $Vise = Get-Vise $Vise $(if ($l.Exe) { $root }) $l.Name
     $target = Join-Path $Vise 'scripts\signal_jammer.luau'
     Write-Host "`nScript / Skript: $target"
-    Write-Host "Mods folder / Mod-Ordner: $mods"
+    if ($l.Vfs) { Write-Host "Phone entry / Handy-Eintrag: $(Join-Path $Vise $rowFile)" } else { Write-Host "Mods folder / Mod-Ordner: $mods" }
 
     # With a known program folder only programs in it count; a path that can't be read counts too, to be safe.
     $running = @(Get-Process -Name $l.Process, 'game_scarlett_master' -ErrorAction SilentlyContinue |
         Where-Object { -not $l.Exe -or -not $_.Path -or $_.Path.StartsWith("$root\", [StringComparison]::OrdinalIgnoreCase) })
     if ($running.Count) { throw "Close the game and $($l.Name) first. / Bitte zuerst das Spiel und $($l.Name) beenden." }
 
+    if ($Uninstall -and $l.Vfs) {
+        $files = @($target, (Join-Path $Vise $rowFile) | Where-Object { Test-Path -LiteralPath $_ })
+        if (-not $files.Count) { throw 'The mod is not installed here. / Der Mod ist hier nicht installiert.' }
+        $files | ForEach-Object { Remove-Item -LiteralPath $_ }
+        $dir = Split-Path (Join-Path $Vise $rowFile)
+        if ((Test-Path -LiteralPath $dir) -and -not (Get-ChildItem -LiteralPath $dir -Force)) { Remove-Item -LiteralPath $dir }
+        Write-Host "`nRemoved. VISE stays. / Entfernt. VISE bleibt." -ForegroundColor Green
+        exit 0
+    }
     if ($Uninstall) {
         $hasRow = (Test-Path -LiteralPath $list) -and (Select-String -LiteralPath $list -SimpleMatch $modName -Quiet)
         $hasScript = Test-Path -LiteralPath $target
@@ -119,6 +159,11 @@ try {
     Copy-Item -LiteralPath $script -Destination $target -Force
     Write-Host 'Script installed, F6 switches the mod. / Skript installiert, F6 schaltet den Mod.' -ForegroundColor Green
     if ($Row -eq 'no') { exit 0 }
+    if ($l.Vfs) {
+        Install-VfsRow $Game $Vise
+        Write-Host "`nDone! In the phone: Settings > third-party plug-ins. / Fertig! Im Handy: Einstellungen > Plug-ins von Drittanbietern." -ForegroundColor Green
+        exit 0
+    }
 
     # Archives packed by hand are not in vicerpf's list and would be overwritten.
     if (-not (Test-Path -LiteralPath $list) -and (Test-Path -LiteralPath "$rpf\data.rpf")) {
