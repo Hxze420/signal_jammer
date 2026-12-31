@@ -4,7 +4,7 @@
 
 **Author:** Detrix/Hxze420 · **Version:** 1.3.0 · **Game:** GTA VI 1.0.2.1, story mode · **Needs:** VISE
 
-**For VODKA, Vodka Continued, larp, larp-more-better, VIctory and darner** (tested in game: VODKA)
+**For VODKA, Vodka Continued, larp, larp-more-better, VIctory, darner and Suspect Classic** (tested in game: VODKA and Suspect Classic)
 
 **[Download Signal-Jammer-v1.3.0-all-launchers.zip](https://github.com/Hxze420/signal_jammer/raw/main/Signal-Jammer-v1.3.0-all-launchers.zip)**
 
@@ -33,6 +33,7 @@ Some cars have an advanced tracker that goes off when you steal them. Signal Jam
 - larp-more-better: not tested in game yet, experimental
 - VIctory: not tested in game yet
 - darner: not tested in game yet
+- Suspect Classic: tested in game (3.2.1 with VISE 1.2.2)
 
 If you try one of the untested ones, please leave a comment and say if it works.
 
@@ -40,12 +41,13 @@ If you try one of the untested ones, please leave a comment and say if it works.
 - GTA VI 1.0.2.1, story mode
 - One of the launchers above
 - VISE, installed for that launcher: https://github.com/letilav0/VISE/releases (VODKA: 0.6.0 or newer, all others: 1.2.2 or newer recommended)
-- For the phone entry: 2 GB of free space during installation, about 500 MB after that
+- For the phone entry: 2 GB of free space during installation, about 500 MB after that (Suspect Classic: 25 KB)
 
 **Good to know**
 - Witnesses and cops who see the theft still react.
 - The mod does nothing during missions, so it does not get in the way of the story.
 - The plug-in list only shows once the game unlocks it in the story. F6 works without it.
+- In Suspect Classic F6 also shows the mouse cursor. Pick another key under CONFIG if that is in the way.
 - The small lock icons in the phone's settings are gone while the phone entry is installed. Locked entries stay locked.
 - Works together with Wider Pause Map 1.1.0.
 - The phone entry is built from your own game files. The download contains no game data.
@@ -61,6 +63,7 @@ If you try one of the untested ones, please leave a comment and say if it works.
    - VODKA: the one with `vodka.exe`
    - Vodka Continued: the one with `vodka-continued.exe`
    - larp-more-better: the one with `larp-launcher.exe`
+   - Suspect Classic: the one with `suspect-classic.exe`, in `versions` in Suspect's data folder. Suspect makes a new one with every update: install VISE and this mod there again
 7. For larp, VIctory and darner, enter the folder with `vise_core.dll`. That is where you installed VISE.
 8. Start the game. The mod is on. The entry is under phone > Settings > third-party plug-ins.
 
@@ -102,6 +105,7 @@ Manche Autos haben einen verbesserten Peilsender, der beim Klauen auslöst. Sign
 - larp-more-better: noch nicht im Spiel getestet, experimentell
 - VIctory: noch nicht im Spiel getestet
 - darner: noch nicht im Spiel getestet
+- Suspect Classic: im Spiel getestet (3.2.1 mit VISE 1.2.2)
 
 Wenn du einen der ungetesteten nutzt, schreib bitte in die Kommentare, ob es klappt.
 
@@ -109,12 +113,13 @@ Wenn du einen der ungetesteten nutzt, schreib bitte in die Kommentare, ob es kla
 - GTA VI 1.0.2.1, Story-Modus
 - Einer der Starter oben
 - VISE, installiert für diesen Starter: https://github.com/letilav0/VISE/releases (VODKA: ab 0.6.0, alle anderen: am besten ab 1.2.2)
-- Für den Handy-Eintrag: 2 GB freier Platz bei der Installation, danach etwa 500 MB
+- Für den Handy-Eintrag: 2 GB freier Platz bei der Installation, danach etwa 500 MB (Suspect Classic: 25 KB)
 
 **Gut zu wissen**
 - Zeugen und Polizisten, die den Diebstahl sehen, reagieren weiterhin.
 - In Missionen tut die Mod nichts, damit sie der Story nicht in die Quere kommt.
 - Die Plug-in-Liste erscheint erst, wenn das Spiel sie in der Story freischaltet. F6 geht auch ohne sie.
+- In Suspect Classic blendet F6 auch den Mauszeiger ein. Stört das, unter CONFIG eine andere Taste wählen.
 - Mit dem Handy-Eintrag fehlen in den Handy-Einstellungen die kleinen Schloss-Symbole. Gesperrte Einträge bleiben gesperrt.
 - Läuft zusammen mit Wider Pause Map 1.1.0.
 - Der Handy-Eintrag wird aus deinen eigenen Spieldateien gebaut. Der Download enthält keine Spieldaten.
@@ -130,6 +135,7 @@ Wenn du einen der ungetesteten nutzt, schreib bitte in die Kommentare, ob es kla
    - VODKA: der mit `vodka.exe`
    - Vodka Continued: der mit `vodka-continued.exe`
    - larp-more-better: der mit `larp-launcher.exe`
+   - Suspect Classic: der mit `suspect-classic.exe`, unter `versions` im Datenordner von Suspect. Suspect legt bei jedem Update einen neuen an: VISE und diese Mod dort neu installieren
 7. Bei larp, VIctory und darner den Ordner mit `vise_core.dll` angeben. Dort hast du VISE installiert.
 8. Spiel starten. Die Mod ist an. Den Eintrag findest du unter Handy > Einstellungen > Plug-ins von Drittanbietern.
 
