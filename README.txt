@@ -1,90 +1,140 @@
-SIGNAL JAMMER  v1.3.0
-Author / Autor: Detrix/Hxze420
-Story mode, GTA VI 1.0.2.1, needs VODKA with VISE 0.6.0 or newer
-(English below)
+﻿Signal Jammer (English)
 
-=== DEUTSCH ===
+Short description: Steal cars with an advanced tracker without setting it off. Switch it on and off from the phone's plug-in list.
 
-WAS DIE MOD MACHT
-Solange du in einem geklauten Auto mit verbessertem Peilsender sitzt, sendet er nicht.
-Steigst du aus, ist der Peilsender wieder im Auto. Zeugen und Polizisten, die den
-Diebstahl sehen, reagieren weiterhin. In Missionen tut die Mod nichts.
+Description
 
-INSTALLIEREN
-1. Den Inhalt des Ordners "scripts" in den Ordner "scripts" neben vodka.exe kopieren:
-     scripts\signal_jammer.luau
-   Damit laeuft die Mod schon. F6 schaltet sie an / aus. Beim ersten Start ist sie an.
-2. Eintrag unter "Plug-ins von Drittanbietern" (Handy > Einstellungen):
-   Braucht vicerpf 0.5.0 oder neuer (github.com/0x000NULL/vicerpf) und etwa 500 MB Platz.
-   Das Spiel muss geschlossen sein.
-   ACHTUNG: Hast du schon eine selbst gepackte mods\rpf\data.rpf, die nicht mit
-   "vicerpf mod install" installiert wurde, sichere sie vorher. Sie wird sonst ersetzt.
-   Im Ordner von vicerpf.exe ein Terminal oeffnen, die Pfade anpassen:
+Some cars have an advanced tracker that goes off when you steal them. Signal Jammer keeps it quiet: the tracker is out while you drive and back in the car when you get out.
 
-  .\vicerpf.exe mod loader --mods "C:\VODKA\mods"
-  .\vicerpf.exe mod install "C:\GTA VI\game" "C:\Downloads\signal-jammer-phone-row-1.3.0.zip" --mods "C:\VODKA\mods"
+Features
+- New entry signal_jammer_v1.3.0 under the third-party plug-ins in the phone's settings
+- Tap the entry or press F6 to switch the mod on or off
+- Short on-screen message when a tracker is blocked
+- Your choice is saved
+- English and German
+- Settings for the key, standard trackers and missions
 
-   Die erste Zeile laedt den Mod-Loader und wird nur gebraucht, wenn
-   mods\vicerpf_mods.dll noch fehlt.
-   Danach schaltet ein Tipp auf signal_jammer_v1.3.0 die Mod an / aus. Die Liste
-   erscheint erst, wenn das Spiel sie in der Story freischaltet.
-   Damit die Zeile in die Spieldatei passt, fehlen in den Handy-Einstellungen die kleinen
-   Schloss-Symbole. Gesperrte Eintraege bleiben gesperrt.
+Supported launchers
+- VODKA: tested in game
+- Vodka Continued: not tested in game yet
+- larp (LarpCity): not tested in game yet
+- larp-more-better: not tested in game yet, experimental
+- VIctory: not tested in game yet
+- darner: not tested in game yet
 
-EINSTELLUNGEN
-Oben in signal_jammer.luau unter CONFIG:
-  toggle_key       Taste (F6)
-  block_standard   true: auch den normalen Peilsender blockieren
-  in_missions      true: auch in Missionen (kann Missionen stoeren)
+If you try one of the untested ones, please leave a comment and say if it works.
 
-ENTFERNEN
-Erst die Mod ausschalten oder aus dem Auto steigen, dann signal_jammer.luau
-loeschen. Die Handy-Zeile:
-  .\vicerpf.exe mod uninstall "C:\GTA VI\game" signal-jammer-phone-row --mods "C:\VODKA\mods"
+Requirements
+- GTA VI 1.0.2.1, story mode
+- One of the launchers above
+- VISE, installed for that launcher: https://github.com/letilav0/VISE/releases (VODKA: 0.6.0 or newer, all others: 1.2.2 or newer recommended)
+- For the phone entry: 2 GB of free space during installation, about 500 MB after that
 
-PROBLEME
-- Nach einem Spiel-Update: Zeile deinstallieren und auf eine neue Version warten.
-- vise.log neben vodka.exe zeigt jeden Schritt mit "signal_jammer:". Bitte bei Fehlern mitschicken.
+Good to know
+- Witnesses and cops who see the theft still react.
+- The mod does nothing during missions, so it does not get in the way of the story.
+- The plug-in list only shows once the game unlocks it in the story. F6 works without it.
+- The small lock icons in the phone's settings are gone while the phone entry is installed. Locked entries stay locked.
+- Works together with Wider Pause Map 1.1.0.
+- The phone entry is built from your own game files. The download contains no game data.
 
-=== ENGLISH ===
+Installation
 
-WHAT IT DOES
-While you sit in a stolen car with an advanced tracker, the tracker stays silent. When you
-get out, it is back in the car. Witnesses and cops who see the theft still react.
-The mod does nothing during missions.
+1. Install VISE for your launcher and start the game once.
+2. Close the game and the launcher.
+3. Unpack the whole ZIP and run install.bat.
+4. Pick your launcher and choose whether you want the phone entry.
+5. For the phone entry, enter your game folder (the one with data.rpf and game_scarlett_master.exe).
+6. Enter your launcher's folder if asked:
+   - VODKA: the one with vodka.exe
+   - Vodka Continued: the one with vodka-continued.exe
+   - larp-more-better: the one with larp-launcher.exe
+7. For larp, VIctory and darner, enter the folder with vise_core.dll. That is where you installed VISE.
+8. Start the game. The mod is on. The entry is under phone > Settings > third-party plug-ins.
 
-INSTALL
-1. Copy the contents of the folder "scripts" into the folder "scripts" next to vodka.exe:
-     scripts\signal_jammer.luau
-   The mod works now. F6 switches it on / off. It is on at first start.
-2. Entry under the third-party plug-ins (phone > Settings):
-   Needs vicerpf 0.5.0 or newer (github.com/0x000NULL/vicerpf) and about 500 MB of space.
-   The game must be closed.
-   WARNING: if you already have a mods\rpf\data.rpf that you packed yourself and did not
-   install with "vicerpf mod install", back it up first. It gets replaced otherwise.
-   Open a terminal in the folder of vicerpf.exe and adjust the paths:
+Only the script, without the installer: copy scripts\signal_jammer.luau into the scripts folder next to vise_core.dll. F6 works then, the phone entry is missing.
 
-  .\vicerpf.exe mod loader --mods "C:\VODKA\mods"
-  .\vicerpf.exe mod install "C:\GTA VI\game" "C:\Downloads\signal-jammer-phone-row-1.3.0.zip" --mods "C:\VODKA\mods"
+Settings: at the top of signal_jammer.luau, under CONFIG. If you install again, your changed file is kept as signal_jammer.luau.bak.
 
-   The first line downloads the mod loader. You only need it if mods\vicerpf_mods.dll
-   is missing.
-   After that, a tap on signal_jammer_v1.3.0 switches the mod on / off. The list only
-   shows once the game unlocks it in the story.
-   To make the row fit into the game's file, the small lock icons in the phone's settings
-   are gone. Locked entries stay locked.
+Uninstall: get out of the car or switch the mod off, so the tracker is put back. Close the game and run uninstall.bat.
 
-SETTINGS
-At the top of signal_jammer.luau, under CONFIG:
-  toggle_key       key (F6)
-  block_standard   true: also block the standard tracker
-  in_missions      true: also during missions (may break missions)
+Problems?
+- "There already is a data.rpf": you have a phone or map mod that you packed yourself. The script is installed and F6 works. Move that file away if you want the phone entry.
+- Attach vise.log (next to vise_core.dll) to your report and name your launcher.
+- After a game update, uninstall and wait for a new version.
 
-REMOVE
-Switch the mod off or get out of the car first, then delete
-signal_jammer.luau. The phone row:
-  .\vicerpf.exe mod uninstall "C:\GTA VI\game" signal-jammer-phone-row --mods "C:\VODKA\mods"
+Author: Detrix/Hxze420 · Source: https://github.com/Hxze420/signal_jammer
+Includes the unmodified vicerpf 0.5.0 and vicerpf-modloader 0.2.0 and 0.2.10 by Ethan Aldrich (MIT License).
+Unofficial fan mod, not affiliated with Rockstar Games or Take-Two.
 
-PROBLEMS
-- After a game update: uninstall the row and wait for a new version.
-- vise.log next to vodka.exe shows every step as "signal_jammer:". Please attach it to bug reports.
+
+============================================================
+
+Signal Jammer (Deutsch)
+
+Kurzbeschreibung: Klau Autos mit verbessertem Peilsender, ohne dass er auslöst. An und aus geht über die Plug-in-Liste im Handy.
+
+Beschreibung
+
+Manche Autos haben einen verbesserten Peilsender, der beim Klauen auslöst. Signal Jammer hält ihn still: Während du fährst, ist er draußen. Steigst du aus, ist er wieder im Auto.
+
+Funktionen
+- Neuer Eintrag signal_jammer_v1.3.0 unter „Plug-ins von Drittanbietern“ in den Handy-Einstellungen
+- An und aus per Tipp auf den Eintrag oder mit F6
+- Kurze Meldung im Bild, wenn ein Peilsender blockiert wurde
+- Deine Auswahl bleibt gespeichert
+- Deutsch und Englisch
+- Einstellbar: Taste, normale Peilsender, Missionen
+
+Unterstützte Starter
+- VODKA: im Spiel getestet
+- Vodka Continued: noch nicht im Spiel getestet
+- larp (LarpCity): noch nicht im Spiel getestet
+- larp-more-better: noch nicht im Spiel getestet, experimentell
+- VIctory: noch nicht im Spiel getestet
+- darner: noch nicht im Spiel getestet
+
+Wenn du einen der ungetesteten nutzt, schreib bitte in die Kommentare, ob es klappt.
+
+Voraussetzungen
+- GTA VI 1.0.2.1, Story-Modus
+- Einer der Starter oben
+- VISE, installiert für diesen Starter: https://github.com/letilav0/VISE/releases (VODKA: ab 0.6.0, alle anderen: am besten ab 1.2.2)
+- Für den Handy-Eintrag: 2 GB freier Platz bei der Installation, danach etwa 500 MB
+
+Gut zu wissen
+- Zeugen und Polizisten, die den Diebstahl sehen, reagieren weiterhin.
+- In Missionen tut die Mod nichts, damit sie der Story nicht in die Quere kommt.
+- Die Plug-in-Liste erscheint erst, wenn das Spiel sie in der Story freischaltet. F6 geht auch ohne sie.
+- Mit dem Handy-Eintrag fehlen in den Handy-Einstellungen die kleinen Schloss-Symbole. Gesperrte Einträge bleiben gesperrt.
+- Läuft zusammen mit Wider Pause Map 1.1.0.
+- Der Handy-Eintrag wird aus deinen eigenen Spieldateien gebaut. Der Download enthält keine Spieldaten.
+
+Installation
+
+1. VISE für deinen Starter installieren und das Spiel einmal starten.
+2. Spiel und Starter beenden.
+3. Das ganze ZIP entpacken und install.bat starten.
+4. Starter auswählen und entscheiden, ob du den Handy-Eintrag willst.
+5. Für den Handy-Eintrag den Spielordner angeben (der mit data.rpf und game_scarlett_master.exe).
+6. Falls gefragt, den Ordner deines Starters angeben:
+   - VODKA: der mit vodka.exe
+   - Vodka Continued: der mit vodka-continued.exe
+   - larp-more-better: der mit larp-launcher.exe
+7. Bei larp, VIctory und darner den Ordner mit vise_core.dll angeben. Dort hast du VISE installiert.
+8. Spiel starten. Die Mod ist an. Den Eintrag findest du unter Handy > Einstellungen > Plug-ins von Drittanbietern.
+
+Nur das Skript, ohne Installer: scripts\signal_jammer.luau in den Ordner scripts neben vise_core.dll kopieren. Dann geht F6, der Handy-Eintrag fehlt.
+
+Einstellungen: oben in signal_jammer.luau unter CONFIG. Installierst du neu, bleibt deine geänderte Datei als signal_jammer.luau.bak erhalten.
+
+Deinstallieren: Aus dem Auto steigen oder die Mod ausschalten, damit der Peilsender zurück ins Auto kommt. Spiel beenden und uninstall.bat starten.
+
+Probleme?
+- „Dort liegt schon eine data.rpf“: Du hast eine selbst gepackte Handy- oder Karten-Mod. Das Skript ist installiert und F6 geht. Für den Handy-Eintrag musst du die Datei verschieben.
+- Häng die vise.log (neben vise_core.dll) an deine Meldung an und nenne deinen Starter.
+- Nach einem Spiel-Update deinstallieren und auf eine neue Version warten.
+
+Autor: Detrix/Hxze420 · Quellcode: https://github.com/Hxze420/signal_jammer
+Enthält unverändert vicerpf 0.5.0 und vicerpf-modloader 0.2.0 und 0.2.10 von Ethan Aldrich (MIT-Lizenz).
+Inoffizielle Fan-Mod, keine Verbindung zu Rockstar Games oder Take-Two.

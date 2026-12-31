@@ -1,0 +1,4 @@
+data/ui/ui_content
+phone/app_settings/screens/app_settings_main
+map_scripted/screens/map_scripted_main
+map_scripted/screens/map_scripted_tab_map
