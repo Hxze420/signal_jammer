@@ -1,0 +1,10 @@
+{
+  "author": "Detrix/Hxze420",
+  "build": "1.0.2.1",
+  "description": "Adds the row signal_jammer_v1.3.0 to the third-party plug-ins in the phone's settings. Needs the script signal_jammer.luau.",
+  "files": [
+    "data.rpf/data/ui/ui_content.rpf/phone/app_settings/screens/app_settings_main.zmt.patch.json"
+  ],
+  "name": "signal-jammer-phone-row",
+  "version": "1.3.0"
+}
